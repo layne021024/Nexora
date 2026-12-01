@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexora - Acesso à Plataforma</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body">
+
+    <div class="auth-container">
+        <a href="index.html" class="logo-link"><div class="logo">NEXORA</div></a>
+        
+        <div class="tabs">
+            <div class="tab active" onclick="switchTab('login')">Entrar</div>
+            <div class="tab" onclick="switchTab('register')">Cadastrar</div>
+        </div>
+
+        <!-- Formulário de Login -->
+        <form id="login-form" class="form-section active" onsubmit="handleLogin(event)">
+            <div class="form-group">
+                <label for="login-email">E-mail</label>
+                <input type="email" id="login-email" required placeholder="seu@email.com">
+            </div>
+            <div class="form-group">
+                <label for="login-password">Senha</label>
+                <input type="password" id="login-password" required placeholder="••••••••">
+            </div>
+            <button type="submit" class="btn btn-full">Entrar na Conta</button>
+        </form>
+
+        <!-- Formulário de Cadastro -->
+        <form id="register-form" class="form-section" onsubmit="handleRegister(event)">
+            <div class="form-group">
+                <label for="reg-name">Nome Completo</label>
+                <input type="text" id="reg-name" required placeholder="Seu nome">
+            </div>
+            <div class="form-group">
+                <label for="reg-email">E-mail</label>
+                <input type="email" id="reg-email" required placeholder="seu@email.com">
+            </div>
+            <div class="form-group">
+                <label for="reg-password">Senha</label>
+                <input type="password" id="reg-password" required placeholder="Mínimo 6 caracteres">
+            </div>
+            <button type="submit" class="btn btn-full">Criar Conta</button>
+        </form>
+
+        <div class="back-home">
+            <a href="index.html">&larr; Voltar para a Página Inicial</a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

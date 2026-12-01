@@ -1,0 +1,557 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #0F172A; /* Azul-marinho principal */
+    color: #F8FAFC;
+    line-height: 1.6;
+    overflow-x: hidden; /* Evita scroll horizontal indesejado */
+}
+
+/* --- Navegação (Home) --- */
+.navbar {
+    background-color: #1E293B;
+    padding: 1.25rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #334155;
+    width: 100%;
+}
+
+.logo {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: #059669; /* Verde-esmeralda */
+    letter-spacing: 1.5px;
+}
+
+.logo-link {
+    text-decoration: none;
+    display: block;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    color: #F8FAFC;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #059669;
+}
+
+/* --- Botões --- */
+.btn {
+    display: inline-block;
+    background-color: #059669;
+    color: #FFFFFF;
+    padding: 0.85rem 2rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.3s;
+    text-align: center;
+}
+
+.btn:hover {
+    background-color: #047857;
+    color: #FFFFFF;
+}
+
+.btn-small {
+    padding: 0.5rem 1.2rem;
+    font-size: 0.9rem;
+}
+
+.btn-full {
+    width: 100%;
+    margin-top: 0.5rem;
+}
+
+/* --- Hero Section (Home) --- */
+.hero {
+    text-align: center;
+    padding: 5rem 5% 4rem 5%;
+    background: radial-gradient(circle at top, #1E293B 0%, #0F172A 70%);
+}
+
+.hero h1 {
+    font-size: 2.8rem;
+    max-width: 800px;
+    margin: 0 auto 1.25rem auto;
+    line-height: 1.2;
+}
+
+.hero p {
+    font-size: 1.15rem;
+    max-width: 620px;
+    margin: 0 auto 2.5rem auto;
+    color: #94A3B8;
+}
+
+/* --- Recursos (Home) --- */
+.features {
+    max-width: 1100px;
+    margin: 2rem auto 4rem auto;
+    padding: 0 5%;
+}
+
+.features h2 {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    font-size: 2rem;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.feature-card {
+    background-color: #1E293B;
+    padding: 2rem;
+    border-radius: 10px;
+    border-top: 4px solid #059669;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.feature-card h3 {
+    margin-bottom: 0.75rem;
+    color: #F8FAFC;
+}
+
+.feature-card p {
+    color: #94A3B8;
+    font-size: 0.95rem;
+}
+
+.footer {
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid #1E293B;
+    color: #64748B;
+    font-size: 0.9rem;
+}
+
+/* --- Tela de Login e Cadastro (Isolada) --- */
+.auth-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 1rem;
+    background-color: #0F172A;
+}
+
+.auth-container {
+    background-color: #1E293B;
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    max-width: 400px;
+    border-top: 5px solid #059669;
+}
+
+.tabs {
+    display: flex;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid #334155;
+}
+
+.tab {
+    flex: 1;
+    text-align: center;
+    padding: 0.75rem;
+    cursor: pointer;
+    font-weight: 600;
+    color: #94A3B8;
+    transition: all 0.3s;
+}
+
+.tab.active {
+    color: #059669;
+    border-bottom: 2px solid #059669;
+    margin-bottom: -2px;
+}
+
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    color: #94A3B8;
+}
+
+input {
+    width: 100%;
+    padding: 0.75rem;
+    border-radius: 6px;
+    border: 1px solid #334155;
+    background-color: #0F172A;
+    color: #FFFFFF;
+    font-size: 1rem;
+}
+
+input:focus {
+    outline: none;
+    border-color: #059669;
+}
+
+.form-section {
+    display: none;
+}
+
+.form-section.active {
+    display: block;
+}
+
+.back-home {
+    text-align: center;
+    margin-top: 1.5rem;
+}
+
+.back-home a {
+    color: #94A3B8;
+    text-decoration: none;
+    font-size: 0.85rem;
+}
+
+.back-home a:hover {
+    color: #059669;
+}
+
+/* =========================================
+   ETAPA 3: PAINEL ADMINISTRATIVO (DASHBOARD)
+   ========================================= */
+
+   .dashboard-body {
+    display: flex;
+    min-height: 100vh;
+    background-color: #0F172A;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: #1E293B;
+    border-right: 1px solid #334155;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.5rem 0;
+    flex-shrink: 0;
+}
+
+.sidebar-header {
+    padding: 0 1.5rem 1.5rem 1.5rem;
+    border-bottom: 1px solid #334155;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem 0.75rem;
+    gap: 0.5rem;
+    flex: 1;
+}
+
+.nav-item {
+    color: #94A3B8;
+    text-decoration: none;
+    padding: 0.85rem 1rem;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.nav-item:hover, .nav-item.active {
+    background-color: #0F172A;
+    color: #059669;
+    border-left: 3px solid #059669;
+}
+
+.sidebar-footer {
+    padding: 1rem 1.5rem 0 1.5rem;
+    border-top: 1px solid #334155;
+}
+
+.logout-btn {
+    color: #EF4444;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.logout-btn:hover {
+    text-decoration: underline;
+}
+
+.main-content {
+    flex: 1;
+    padding: 2rem 3%;
+    overflow-y: auto;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #1E293B;
+}
+
+.topbar h1 {
+    font-size: 1.75rem;
+    color: #F8FAFC;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: #94A3B8;
+    font-size: 0.95rem;
+}
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    background-color: #059669;
+    color: #FFFFFF;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
+
+.dash-section {
+    display: none;
+}
+
+.dash-section.active {
+    display: block;
+}
+
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.kpi-card {
+    background-color: #1E293B;
+    padding: 1.5rem;
+    border-radius: 10px;
+    border-left: 4px solid #059669;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.kpi-card.expense {
+    border-left-color: #EF4444;
+}
+
+.kpi-title {
+    font-size: 0.85rem;
+    color: #94A3B8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.kpi-value {
+    font-size: 1.8rem;
+    margin: 0.5rem 0;
+    color: #F8FAFC;
+}
+
+.kpi-card.income .kpi-value {
+    color: #10B981;
+}
+
+.kpi-card.expense .kpi-value {
+    color: #EF4444;
+}
+
+.kpi-sub {
+    font-size: 0.8rem;
+    color: #64748B;
+}
+
+.panel-box {
+    background-color: #1E293B;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.data-table th {
+    padding: 0.85rem;
+    border-bottom: 1px solid #334155;
+    color: #94A3B8;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+}
+
+.data-table td {
+    padding: 0.95rem 0.85rem;
+    border-bottom: 1px solid #0F172A;
+    font-size: 0.95rem;
+}
+
+.badge {
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.badge-income {
+    background-color: rgba(16, 185, 129, 0.15);
+    color: #10B981;
+}
+
+.badge-expense {
+    background-color: rgba(239, 68, 68, 0.15);
+    color: #EF4444;
+}
+
+@media (max-width: 768px) {
+    .dashboard-body {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        padding: 1rem;
+    }
+    .sidebar-nav {
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 0.75rem 0;
+    }
+}
+
+/* =========================================
+   ETAPA 4: TRANSAÇÕES E FORMULÁRIOS
+   ========================================= */
+   @media (max-width: 1024px) {
+    .panel-grid-layout {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+.btn-delete {
+    background-color: transparent;
+    color: #EF4444;
+    border: 1px solid #EF4444;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.2s;
+}
+
+.btn-delete:hover {
+    background-color: #EF4444;
+    color: #FFFFFF;
+}
+
+/* =========================================
+   ETAPA 5: METAS FINANCEIRAS
+   ========================================= */
+   .goal-card {
+    background-color: #0F172A;
+    padding: 1.25rem;
+    border-radius: 8px;
+    border: 1px solid #334155;
+}
+
+.goal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.goal-title {
+    font-weight: bold;
+    color: #F8FAFC;
+    font-size: 1rem;
+}
+
+.goal-amounts {
+    font-size: 0.9rem;
+    color: #94A3B8;
+}
+
+.progress-bar-bg {
+    width: 100%;
+    height: 10px;
+    background-color: #1E293B;
+    border-radius: 5px;
+    overflow: hidden;
+    margin: 0.75rem 0 0.5rem 0;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background-color: #059669;
+    border-radius: 5px;
+    transition: width 0.4s ease;
+}
+
+.goal-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    color: #64748B;
+}
+
+/* =========================================
+   ETAPA 6: GRÁFICOS E RELATÓRIOS
+   ========================================= */
+   @media (max-width: 1024px) {
+    #relatorios .panel-grid-layout {
+        grid-template-columns: 1fr !important;
+    }
+}

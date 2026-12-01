@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexora - Painel Administrativo</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dashboard-body">
+
+    <!-- Barra Lateral (Sidebar) -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">NEXORA</div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" onclick="showSection('visao-geral', this)">Visão Geral</a>
+            <a href="#" class="nav-item" onclick="showSection('transacoes', this)">Receitas e Despesas</a>
+            <a href="#" class="nav-item" onclick="showSection('metas', this)">Metas Financeiras</a>
+            <a href="#" class="nav-item" onclick="showSection('relatorios', this)">Gráficos e Relatórios</a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="index.html" class="logout-btn">Sair da Conta</a>
+        </div>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <main class="main-content">
+        <header class="topbar">
+            <h1 id="page-title">Visão Geral</h1>
+            <div class="user-info">
+                <span id="user-greeting">Olá, Usuário</span>
+                <div class="avatar">N</div>
+            </div>
+        </header>
+
+        <!-- Seção 1: Visão Geral -->
+        <section id="visao-geral" class="dash-section active">
+            <!-- Cards de Indicadores (KPIs) -->
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <span class="kpi-title">Saldo Atual</span>
+                    <h2 class="kpi-value" id="total-balance">R$ 0,00</h2>
+                    <span class="kpi-sub">Atualizado em tempo real</span>
+                </div>
+                <div class="kpi-card income">
+                    <span class="kpi-title">Receitas do Mês</span>
+                    <h2 class="kpi-value" id="total-income">R$ 0,00</h2>
+                    <span class="kpi-sub">Entradas registradas</span>
+                </div>
+                <div class="kpi-card expense">
+                    <span class="kpi-title">Despesas do Mês</span>
+                    <h2 class="kpi-value" id="total-expense">R$ 0,00</h2>
+                    <span class="kpi-sub">Saídas registradas</span>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-title">Economia Mensal</span>
+                    <h2 class="kpi-value" id="savings-rate">0%</h2>
+                    <span class="kpi-sub">Taxa de retenção</span>
+                </div>
+            </div>
+
+            <!-- Resumo Rápido de Movimentações -->
+            <div class="panel-box">
+                <div class="panel-header">
+                    <h3>Últimas Movimentações</h3>
+                    <button class="btn btn-small" onclick="showSection('transacoes', document.querySelectorAll('.nav-item')[1])">+ Novo Lançamento</button>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Descrição</th>
+                                <th>Categoria</th>
+                                <th>Data</th>
+                                <th>Tipo</th>
+                                <th>Valor</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recent-transactions-body">
+                            <!-- Preenchido via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 2: Controle de Receitas e Despesas -->
+        <section id="transacoes" class="dash-section">
+            <div class="panel-grid-layout" style="display: grid; grid-template-columns: 1fr 2fr; gap: 2rem;">
+                
+                <!-- Formulário de Novo Lançamento -->
+                <div class="panel-box">
+                    <h3>Nova Movimentação</h3>
+                    <form id="transaction-form" onsubmit="addTransaction(event)" style="margin-top: 1.25rem;">
+                        <div class="form-group">
+                            <label for="desc">Descrição</label>
+                            <input type="text" id="desc" required placeholder="Ex: Supermercado, Salário...">
+                        </div>
+                        <div class="form-group">
+                            <label for="amount">Valor (R$)</label>
+                            <input type="number" id="amount" step="0.01" required placeholder="0.00">
+                        </div>
+                        <div class="form-group">
+                            <label for="category">Categoria</label>
+                            <input type="text" id="category" required placeholder="Ex: Alimentação, Moradia...">
+                        </div>
+                        <div class="form-group">
+                            <label for="type">Tipo de Movimentação</label>
+                            <select id="type" style="width: 100%; padding: 0.75rem; border-radius: 6px; border: 1px solid #334155; background-color: #0F172A; color: #FFFFFF; font-size: 1rem;">
+                                <option value="income">Receita (Entrada)</option>
+                                <option value="expense">Despesa (Saída)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="date">Data</label>
+                            <input type="date" id="date" required>
+                        </div>
+                        <button type="submit" class="btn btn-full">Adicionar Lançamento</button>
+                    </form>
+                </div>
+
+                <!-- Tabela Completa de Lançamentos -->
+                <div class="panel-box">
+                    <h3>Histórico de Transações</h3>
+                    <div class="table-responsive" style="margin-top: 1.25rem;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Descrição</th>
+                                    <th>Categoria</th>
+                                    <th>Data</th>
+                                    <th>Tipo</th>
+                                    <th>Valor</th>
+                                    <th>Ação</th>
+                                </tr>
+                            </thead>
+                            <tbody id="full-transactions-body">
+                                <!-- Preenchido via JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Seção 3: Metas Financeiras (Etapa 5) -->
+        <section id="metas" class="dash-section">
+            <div class="panel-grid-layout" style="display: grid; grid-template-columns: 1fr 2fr; gap: 2rem;">
+                
+                <!-- Formulário de Nova Meta -->
+                <div class="panel-box">
+                    <h3>Nova Meta Financeira</h3>
+                    <form id="goal-form" onsubmit="addGoal(event)" style="margin-top: 1.25rem;">
+                        <div class="form-group">
+                            <label for="goal-title">Título da Meta</label>
+                            <input type="text" id="goal-title" required placeholder="Ex: Viagem de Férias, Reserva...">
+                        </div>
+                        <div class="form-group">
+                            <label for="goal-target">Valor Alvo (R$)</label>
+                            <input type="number" id="goal-target" step="0.01" required placeholder="0.00">
+                        </div>
+                        <div class="form-group">
+                            <label for="goal-current">Valor Já Guardado (R$)</label>
+                            <input type="number" id="goal-current" step="0.01" value="0" required placeholder="0.00">
+                        </div>
+                        <div class="form-group">
+                            <label for="goal-date">Prazo Limite</label>
+                            <input type="date" id="goal-date" required>
+                        </div>
+                        <button type="submit" class="btn btn-full">Criar Meta</button>
+                    </form>
+                </div>
+
+                <!-- Lista de Metas e Progresso -->
+                <div class="panel-box">
+                    <h3>Acompanhamento de Objetivos</h3>
+                    <div id="goals-container" style="margin-top: 1.25rem; display: flex; flex-direction: column; gap: 1.25rem;">
+                        <!-- Preenchido via JavaScript -->
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Seção 4: Gráficos e Relatórios (Etapa 6) -->
+        <section id="relatorios" class="dash-section">
+            <div class="panel-grid-layout" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                
+                <!-- Gráfico de Pizza: Despesas por Categoria -->
+                <div class="panel-box">
+                    <h3>Despesas por Categoria</h3>
+                    <div style="position: relative; height: 300px; margin-top: 1.25rem;">
+                        <canvas id="expenseChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Gráfico de Barras: Entradas vs Saídas -->
+                <div class="panel-box">
+                    <h3>Fluxo de Caixa (Entradas vs Saídas)</h3>
+                    <div style="position: relative; height: 300px; margin-top: 1.25rem;">
+                        <canvas id="cashflowChart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
