@@ -1,4 +1,4 @@
-* {
+- {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -6,27 +6,27 @@
 }
 
 body {
-    background-color: #0F172A; /* Azul-marinho principal */
-    color: #F8FAFC;
+    background-color: #111C31; /* Azul-marinho um pouco mais claro */
+    color: #F1F5F9;
     line-height: 1.6;
     overflow-x: hidden; /* Evita scroll horizontal indesejado */
 }
 
 /* --- Navegação (Home) --- */
 .navbar {
-    background-color: #1E293B;
+    background-color: #22324A; /* Fundo da barra de navegação mais claro */
     padding: 1.25rem 5%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid #334155;
+    border-bottom: 1px solid #475569;
     width: 100%;
 }
 
 .logo {
     font-size: 1.6rem;
     font-weight: bold;
-    color: #059669; /* Verde-esmeralda */
+    color: #10B981; /* Verde-esmeralda mais vibrante e claro */
     letter-spacing: 1.5px;
 }
 
@@ -51,13 +51,13 @@ body {
 }
 
 .nav-links a:hover {
-    color: #059669;
+    color: #10B981;
 }
 
 /* --- Botões --- */
 .btn {
     display: inline-block;
-    background-color: #059669;
+    background-color: #10B981;
     color: #FFFFFF;
     padding: 0.85rem 2rem;
     border-radius: 6px;
@@ -71,7 +71,7 @@ body {
 }
 
 .btn:hover {
-    background-color: #047857;
+    background-color: #059669;
     color: #FFFFFF;
 }
 
@@ -89,7 +89,7 @@ body {
 .hero {
     text-align: center;
     padding: 5rem 5% 4rem 5%;
-    background: radial-gradient(circle at top, #1E293B 0%, #0F172A 70%);
+    background: radial-gradient(circle at top, #22324A 0%, #111C31 70%);
 }
 
 .hero h1 {
@@ -103,7 +103,7 @@ body {
     font-size: 1.15rem;
     max-width: 620px;
     margin: 0 auto 2.5rem auto;
-    color: #94A3B8;
+    color: #CBD5E1; /* Texto secundário mais claro */
 }
 
 /* --- Recursos (Home) --- */
@@ -126,28 +126,28 @@ body {
 }
 
 .feature-card {
-    background-color: #1E293B;
+    background-color: #22324A; /* Cartões mais claros */
     padding: 2rem;
     border-radius: 10px;
-    border-top: 4px solid #059669;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    border-top: 4px solid #10B981;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
 }
 
 .feature-card h3 {
     margin-bottom: 0.75rem;
-    color: #F8FAFC;
+    color: #FFFFFF;
 }
 
 .feature-card p {
-    color: #94A3B8;
+    color: #CBD5E1;
     font-size: 0.95rem;
 }
 
 .footer {
     text-align: center;
     padding: 2rem;
-    border-top: 1px solid #1E293B;
-    color: #64748B;
+    border-top: 1px solid #22324A;
+    color: #94A3B8;
     font-size: 0.9rem;
 }
 
@@ -158,23 +158,23 @@ body {
     align-items: center;
     min-height: 100vh;
     padding: 1rem;
-    background-color: #0F172A;
+    background-color: #111C31;
 }
 
 .auth-container {
-    background-color: #1E293B;
+    background-color: #22324A;
     padding: 2.5rem;
     border-radius: 12px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
     width: 100%;
     max-width: 400px;
-    border-top: 5px solid #059669;
+    border-top: 5px solid #10B981;
 }
 
 .tabs {
     display: flex;
     margin-bottom: 1.5rem;
-    border-bottom: 2px solid #334155;
+    border-bottom: 2px solid #475569;
 }
 
 .tab {
@@ -188,8 +188,8 @@ body {
 }
 
 .tab.active {
-    color: #059669;
-    border-bottom: 2px solid #059669;
+    color: #10B981;
+    border-bottom: 2px solid #10B981;
     margin-bottom: -2px;
 }
 
@@ -201,22 +201,22 @@ label {
     display: block;
     margin-bottom: 0.5rem;
     font-size: 0.9rem;
-    color: #94A3B8;
+    color: #CBD5E1;
 }
 
 input {
     width: 100%;
     padding: 0.75rem;
     border-radius: 6px;
-    border: 1px solid #334155;
-    background-color: #0F172A;
+    border: 1px solid #475569;
+    background-color: #162238; /* Inputs um pouco destacados */
     color: #FFFFFF;
     font-size: 1rem;
 }
 
 input:focus {
     outline: none;
-    border-color: #059669;
+    border-color: #10B981;
 }
 
 .form-section {
@@ -233,29 +233,29 @@ input:focus {
 }
 
 .back-home a {
-    color: #94A3B8;
+    color: #CBD5E1;
     text-decoration: none;
     font-size: 0.85rem;
 }
 
 .back-home a:hover {
-    color: #059669;
+    color: #10B981;
 }
 
 /* =========================================
    ETAPA 3: PAINEL ADMINISTRATIVO (DASHBOARD)
    ========================================= */
 
-   .dashboard-body {
+.dashboard-body {
     display: flex;
     min-height: 100vh;
-    background-color: #0F172A;
+    background-color: #111C31;
 }
 
 .sidebar {
     width: 250px;
-    background-color: #1E293B;
-    border-right: 1px solid #334155;
+    background-color: #22324A;
+    border-right: 1px solid #475569;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -265,7 +265,7 @@ input:focus {
 
 .sidebar-header {
     padding: 0 1.5rem 1.5rem 1.5rem;
-    border-bottom: 1px solid #334155;
+    border-bottom: 1px solid #475569;
 }
 
 .sidebar-nav {
@@ -277,7 +277,7 @@ input:focus {
 }
 
 .nav-item {
-    color: #94A3B8;
+    color: #CBD5E1;
     text-decoration: none;
     padding: 0.85rem 1rem;
     border-radius: 8px;
@@ -286,18 +286,18 @@ input:focus {
 }
 
 .nav-item:hover, .nav-item.active {
-    background-color: #0F172A;
-    color: #059669;
-    border-left: 3px solid #059669;
+    background-color: #162238;
+    color: #10B981;
+    border-left: 3px solid #10B981;
 }
 
 .sidebar-footer {
     padding: 1rem 1.5rem 0 1.5rem;
-    border-top: 1px solid #334155;
+    border-top: 1px solid #475569;
 }
 
 .logout-btn {
-    color: #EF4444;
+    color: #F87171; /* Vermelho mais claro e visível */
     text-decoration: none;
     font-size: 0.9rem;
     font-weight: 600;
@@ -319,26 +319,26 @@ input:focus {
     align-items: center;
     margin-bottom: 2rem;
     padding-bottom: 1rem;
-    border-bottom: 1px solid #1E293B;
+    border-bottom: 1px solid #22324A;
 }
 
 .topbar h1 {
     font-size: 1.75rem;
-    color: #F8FAFC;
+    color: #FFFFFF;
 }
 
 .user-info {
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    color: #94A3B8;
+    color: #CBD5E1;
     font-size: 0.95rem;
 }
 
 .avatar {
     width: 38px;
     height: 38px;
-    background-color: #059669;
+    background-color: #10B981;
     color: #FFFFFF;
     border-radius: 50%;
     display: flex;
@@ -363,20 +363,20 @@ input:focus {
 }
 
 .kpi-card {
-    background-color: #1E293B;
+    background-color: #22324A;
     padding: 1.5rem;
     border-radius: 10px;
-    border-left: 4px solid #059669;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border-left: 4px solid #10B981;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
 .kpi-card.expense {
-    border-left-color: #EF4444;
+    border-left-color: #F87171;
 }
 
 .kpi-title {
     font-size: 0.85rem;
-    color: #94A3B8;
+    color: #CBD5E1;
     text-transform: uppercase;
     letter-spacing: 0.5px;
 }
@@ -384,27 +384,27 @@ input:focus {
 .kpi-value {
     font-size: 1.8rem;
     margin: 0.5rem 0;
-    color: #F8FAFC;
+    color: #FFFFFF;
 }
 
 .kpi-card.income .kpi-value {
-    color: #10B981;
+    color: #34D399;
 }
 
 .kpi-card.expense .kpi-value {
-    color: #EF4444;
+    color: #F87171;
 }
 
 .kpi-sub {
     font-size: 0.8rem;
-    color: #64748B;
+    color: #94A3B8;
 }
 
 .panel-box {
-    background-color: #1E293B;
+    background-color: #22324A;
     padding: 1.5rem;
     border-radius: 10px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
 .panel-header {
@@ -426,15 +426,15 @@ input:focus {
 
 .data-table th {
     padding: 0.85rem;
-    border-bottom: 1px solid #334155;
-    color: #94A3B8;
+    border-bottom: 1px solid #475569;
+    color: #CBD5E1;
     font-size: 0.85rem;
     text-transform: uppercase;
 }
 
 .data-table td {
     padding: 0.95rem 0.85rem;
-    border-bottom: 1px solid #0F172A;
+    border-bottom: 1px solid #162238;
     font-size: 0.95rem;
 }
 
@@ -446,13 +446,13 @@ input:focus {
 }
 
 .badge-income {
-    background-color: rgba(16, 185, 129, 0.15);
-    color: #10B981;
+    background-color: rgba(52, 211, 153, 0.2);
+    color: #34D399;
 }
 
 .badge-expense {
-    background-color: rgba(239, 68, 68, 0.15);
-    color: #EF4444;
+    background-color: rgba(248, 113, 113, 0.2);
+    color: #F87171;
 }
 
 @media (max-width: 768px) {
@@ -473,7 +473,7 @@ input:focus {
 /* =========================================
    ETAPA 4: TRANSAÇÕES E FORMULÁRIOS
    ========================================= */
-   @media (max-width: 1024px) {
+@media (max-width: 1024px) {
     .panel-grid-layout {
         grid-template-columns: 1fr !important;
     }
@@ -481,8 +481,8 @@ input:focus {
 
 .btn-delete {
     background-color: transparent;
-    color: #EF4444;
-    border: 1px solid #EF4444;
+    color: #F87171;
+    border: 1px solid #F87171;
     padding: 0.25rem 0.5rem;
     border-radius: 4px;
     cursor: pointer;
@@ -491,18 +491,18 @@ input:focus {
 }
 
 .btn-delete:hover {
-    background-color: #EF4444;
+    background-color: #F87171;
     color: #FFFFFF;
 }
 
 /* =========================================
    ETAPA 5: METAS FINANCEIRAS
    ========================================= */
-   .goal-card {
-    background-color: #0F172A;
+.goal-card {
+    background-color: #162238;
     padding: 1.25rem;
     border-radius: 8px;
-    border: 1px solid #334155;
+    border: 1px solid #475569;
 }
 
 .goal-header {
@@ -514,19 +514,19 @@ input:focus {
 
 .goal-title {
     font-weight: bold;
-    color: #F8FAFC;
+    color: #FFFFFF;
     font-size: 1rem;
 }
 
 .goal-amounts {
     font-size: 0.9rem;
-    color: #94A3B8;
+    color: #CBD5E1;
 }
 
 .progress-bar-bg {
     width: 100%;
     height: 10px;
-    background-color: #1E293B;
+    background-color: #22324A;
     border-radius: 5px;
     overflow: hidden;
     margin: 0.75rem 0 0.5rem 0;
@@ -534,7 +534,7 @@ input:focus {
 
 .progress-bar-fill {
     height: 100%;
-    background-color: #059669;
+    background-color: #10B981;
     border-radius: 5px;
     transition: width 0.4s ease;
 }
@@ -544,14 +544,138 @@ input:focus {
     justify-content: space-between;
     align-items: center;
     font-size: 0.8rem;
-    color: #64748B;
+    color: #94A3B8;
 }
 
 /* =========================================
-   ETAPA 6: GRÁFICOS E RELATÓRIOS
+   ESTILOS DA SECÇÃO VISUAL (PÁGINA INICIAL) & HOVER
    ========================================= */
-   @media (max-width: 1024px) {
-    #relatorios .panel-grid-layout {
-        grid-template-columns: 1fr !important;
-    }
+.features-visual-section {
+    padding: 4rem 2rem;
+    background-color: #111C31;
+    text-align: center;
+}
+
+.features-visual-section h2 {
+    font-size: 2rem;
+    color: #FFFFFF;
+    margin-bottom: 0.5rem;
+}
+
+.section-subtitle {
+    color: #CBD5E1;
+    font-size: 1rem;
+    margin-bottom: 2.5rem;
+}
+
+.visual-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.visual-card {
+    background-color: #22324A;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #475569;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.visual-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(16, 185, 129, 0.3);
+}
+
+.visual-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.visual-card:hover img {
+    transform: scale(1.08);
+}
+
+.visual-card h3 {
+    color: #FFFFFF;
+    font-size: 1.2rem;
+    margin: 1.25rem 1rem 0.5rem 1rem;
+}
+
+.visual-card p {
+    color: #CBD5E1;
+    font-size: 0.9rem;
+    margin: 0 1rem 1.5rem 1rem;
+}
+
+/* Pequeno badge decorativo no topo do Hero */
+.hero-badge {
+    display: inline-block;
+    background-color: rgba(16, 185, 129, 0.15);
+    color: #34D399;
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+/* Embalagem da imagem com tag flutuante limpa */
+.card-img-wrapper {
+    position: relative;
+    overflow: hidden;
+}
+
+.card-tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background-color: rgba(17, 28, 49, 0.85);
+    color: #34D399;
+    padding: 0.25rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(52, 211, 153, 0.2);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.visual-card-content {
+    padding: 1.25rem 1rem 1.5rem 1rem;
+    text-align: left;
+}
+
+/* Caixa numérica minimalista para os cards de recursos */
+.feature-icon-box {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #10B981;
+    margin-bottom: 1rem;
+    background: rgba(16, 185, 129, 0.1);
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+/* Transição melhorada nos cards de recursos */
+.feature-card {
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    border: 1px solid #475569;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    border-color: #10B981;
 }
